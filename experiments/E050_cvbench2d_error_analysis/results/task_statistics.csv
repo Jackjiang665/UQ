@@ -1,0 +1,4 @@
+﻿group,n,correct,errors,accuracy
+All,100,68,32,0.68
+Count,53,35,18,0.660377358490566
+Relation,47,33,14,0.7021276595744681

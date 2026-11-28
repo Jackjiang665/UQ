@@ -1,0 +1,43 @@
+{
+  "experiment": "E052",
+  "source_folder": "20261123_cvbench_patch_vocabulary",
+  "frozen_config_sha256": "3f8dd4a072054ff0f5ceb5a125deaf7082f169b49ee00c8b07cd0c4bcb856bd8",
+  "original_code": {
+    "read_cvbench_patch_vocabulary.py": {
+      "working_source_sha256": "1a5bb0ebd237b36906aa27b262a7d24ee5fd0e615e6c5d32a0f0b35628155ca3",
+      "matching_snapshot": "projection_source.py.txt",
+      "snapshot_sha256": "1a5bb0ebd237b36906aa27b262a7d24ee5fd0e615e6c5d32a0f0b35628155ca3"
+    },
+    "summarize_cvbench_patch_vocabulary.py": {
+      "working_source_sha256": "11fc87ea50ac27a0664c7254bffe1bb726c380959fb83671e120a66ff77fe9a6",
+      "matching_snapshot": "summarize_cvbench_patch_vocabulary.py.txt",
+      "snapshot_sha256": "11fc87ea50ac27a0664c7254bffe1bb726c380959fb83671e120a66ff77fe9a6"
+    },
+    "render_cvbench_patch_vocabulary.py": {
+      "working_source_sha256": "3c14fe6fe91a8d70ddef07c2646935e738a1ab7bcd4b6d39a902401298001e6b",
+      "matching_snapshot": "render_cvbench_patch_vocabulary.py.txt",
+      "snapshot_sha256": "3c14fe6fe91a8d70ddef07c2646935e738a1ab7bcd4b6d39a902401298001e6b"
+    }
+  },
+  "shared_code_sources": {
+    "src/visual_entropy.py": {
+      "tools/offline_region_entropy.py": "c43cb847fc5511d89fe22acb833ce986ab956b2accec0bc505e6c59aca86b38c"
+    },
+    "src/evaluation_metrics.py": {
+      "tools/analyze_region_entropy.py": "5dbe580202324d3498761f7164cc97ed9bea77d0a461198c6853857d7d98b26b"
+    },
+    "src/cvbench.py": {
+      "run_e001.py": "3717581bb76a89c008063a7b4e1d4e4ad93484312efbe631ba1d24a271ef943f"
+    },
+    "src/plotting.py": {
+      "tools/analyze_oscar_six_patches.py": "a94b2046692178ffda013e662090b8a3fc8fe45e68341732e7dcab13de0dfcfc"
+    }
+  },
+  "unchanged_result_files": {
+    "global_summary.csv": "021326ac365aee6007133c923732b524b0f4f0e621fc8f7fe77cc938848c8f87",
+    "region_statistics.csv": "620be3b26bfd129f45252d1faccc5cb53bb4205e9c7fc76cc2eac0cf7e560e0a",
+    "readout_diagnostics.csv": "55124e2f26e862782c5eadea3040d6e4213709ee418d6daf8dd6310112f87e8e",
+    "dominant_dimensions.json": "50e7d5e8f4c5ed4ecae172eec0f17f132b5db9b0e8c23ecec5e14d0e3445f89a",
+    "position_heatmaps.png": "fdecb578fbd860b7a884fba9c7c2142ffac68150d4a2ae6a3d9e9864ff5968ba"
+  }
+}

@@ -79,3 +79,10 @@ def self_check():
 
 if __name__=="__main__":
     print(self_check())
+
+
+def stats(values):
+    import numpy as np
+    a=np.asarray(values,dtype=np.float64)
+    return dict(n=int(a.size),mean=float(a.mean()),median=float(np.median(a)),min=float(a.min()),max=float(a.max()),
+        p10=float(np.quantile(a,.1)),p90=float(np.quantile(a,.9)),std=float(a.std(ddof=0)))

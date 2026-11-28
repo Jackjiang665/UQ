@@ -19,9 +19,9 @@
 | 实验 | 当前观察 |
 | --- | --- |
 | 奥斯卡图（MMVet） | 固定 Patch 的读出可出现头发、奖杯等线索。E046 同图三问的视觉状态一致，第 25 个解码块的首答 Top-10 注意力选区两两仅重合 0–2 个 Patch。 |
-| E049 · CV-Bench 2D | 100 题重新生成，按标准选项判分，68 对 32 错。直接读出的累计 80% 选区均值熵 AUROC 为 63.83%，同读出的全图均值为 60.11%，配对差值置信区间跨零。 |
-| E050–E052 · CV-Bench 案例诊断 | 检查计数与空间关系案例、注意力热图和高频词表项。部分高注意力或低熵位置会读出难以对应任务的重复子词，如 `▁kwiet` 和 `▁anch`。 |
-| E053 · VisualCoT | 30 题沿用作者缓存回答和标签，15 对 15 错。直接读出的累计 80% 选区均值熵和同读出全图均值均为 53.78%，输出预测熵为 85.78%，统一答案 Token 口径后的 VAUQ 为 90.67%。 |
+| [E049 · CV-Bench 2D](experiments/E049_cvbench2d/README.md) | 100 题重新生成，按标准选项判分，68 对 32 错。直接读出的累计 80% 选区均值熵 AUROC 为 63.83%，同读出的全图均值为 60.11%，配对差值置信区间跨零。 |
+| [E050 · 错误分析](experiments/E050_cvbench2d_error_analysis/README.md)、[E051 · 20 例](experiments/E051_cvbench20_case_review/README.md)、[E052 · 高频 Patch 词](experiments/E052_cvbench_patch_vocabulary/README.md) | 检查计数与空间关系案例、注意力热图和高频词表项。部分高注意力或低熵位置会读出难以对应任务的重复子词，如 `▁kwiet` 和 `▁anch`。 |
+| [E053 · VisualCoT](experiments/E053_visualcot/README.md) | 30 题沿用作者缓存回答和标签，15 对 15 错。直接读出的累计 80% 选区均值熵和同读出全图均值均为 53.78%，输出预测熵为 85.78%，统一答案 Token 口径后的 VAUQ 为 90.67%。 |
 
 目前两批探索结果尚未显示注意力选区的词表熵有稳定增益。VisualCoT 的证据框和逐 Token 热图可用于复查哪些区域被关注、区域里能读出哪些线索，以及模型最终答了什么。逐 Token 分析目前使用回答级正误作为代理，独立的语义片段真伪标签仍待补充。
 
@@ -30,7 +30,7 @@
 ~~~text
 UQ/
 ├── README.md       研究问题、方法图与结果概览
-├── worklog.md      工作进度、决策及接续位置
+├── worklog.md      用户确认的工作日志与写日志要求
 ├── docs/figures/   研究图与方法示意图
 ├── experiments/   按实验编号保存方案、配置、专用脚本和小型结果
 ├── src/           实验共用的模型适配、提取与评分代码
@@ -38,4 +38,4 @@ UQ/
 └── artifacts/     本机查看器完整包、缓存和较大产物
 ~~~
 
-第一批已迁入 [E053 VisualCoT 30 题](experiments/E053_visualcot/README.md)。在本机双击 artifacts/E053_visualcot/viewer/index.html 可看交互结果。E049–E052 的迁移待续。接续工作先读 [工作日志](worklog.md)。
+E049–E053 的代码、配置与汇总结果已归入本仓库。换设备时，从 [接续说明](docs/resume_on_another_device.md) 恢复逐题资料、网页和服务器环境。写日志按 [我的日志要求](worklog.md#我的日志要求) 执行。

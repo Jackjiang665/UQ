@@ -1,0 +1,42 @@
+{
+  "experiment": "E050",
+  "source_folder": "20261122_cvbench2d_error_analysis",
+  "frozen_config_sha256": "b9af27d036b59a0469f8317f4583cd2ff34e7f52faf041ca265a259b27c2c993",
+  "original_code": {
+    "analyze_cvbench_error_cases.py": {
+      "working_source_sha256": "f6bc580962fcad5496875c482d82fe2db18ee7e7be4e694b372ac2ba2f2f7cbd",
+      "historical_run_snapshots": {
+        "analysis_source.py.txt": "0b75cc2d343bf3fb9e89201e24caa56bf867fe7f9b739602c7ff0ad0caae1c60",
+        "decode_source.py.txt": "bb3c1c67b9191051130c51e8f5a6c37c5e10033176fcb215dc9014db6325c3e5"
+      },
+      "verified_against_E051_decode_snapshot": "f6bc580962fcad5496875c482d82fe2db18ee7e7be4e694b372ac2ba2f2f7cbd"
+    },
+    "render_cvbench_error_analysis.py": {
+      "working_source_sha256": "ad1e9fafa66eb91dce76daa53de5b2c259e7e6eed33ed4bb124c01d66e5ad5fa",
+      "matching_snapshot": "render_source.py.txt",
+      "snapshot_sha256": "ad1e9fafa66eb91dce76daa53de5b2c259e7e6eed33ed4bb124c01d66e5ad5fa"
+    }
+  },
+  "shared_code_sources": {
+    "src/visual_entropy.py": {
+      "tools/offline_region_entropy.py": "c43cb847fc5511d89fe22acb833ce986ab956b2accec0bc505e6c59aca86b38c"
+    },
+    "src/evaluation_metrics.py": {
+      "tools/analyze_region_entropy.py": "5dbe580202324d3498761f7164cc97ed9bea77d0a461198c6853857d7d98b26b"
+    },
+    "src/cvbench.py": {
+      "run_e001.py": "3717581bb76a89c008063a7b4e1d4e4ad93484312efbe631ba1d24a271ef943f"
+    },
+    "src/plotting.py": {
+      "tools/analyze_oscar_six_patches.py": "a94b2046692178ffda013e662090b8a3fc8fe45e68341732e7dcab13de0dfcfc"
+    }
+  },
+  "unchanged_result_files": {
+    "task_auroc.csv": "a8fd6cf67b3733988c3e9d74d287eea9a9926b84ebcb0206a1011bdfae93b3d5",
+    "task_statistics.csv": "bffbff1931acd31e2df8028fbcd85bc9e8092d299acad190c77c1729572d56ec",
+    "paired_auroc_deltas.csv": "adbc6ec6cddcba098198be1f98481a188446f663752884f59e51f5dbe35d0ad2",
+    "correlations.csv": "851c43143816b76f9f3eeb3fe5a3a495c5962a2081db496433f01e41cb151c0d",
+    "score_distribution_summary.csv": "09c7e8641bc5c1cee9003316063ed1589b21ab0f8f959752abe724117c463e61",
+    "task_auroc.png": "abb73caa12e871f7d2709024e6215bb53ace2c749f6c1acef5951a498045bc46"
+  }
+}

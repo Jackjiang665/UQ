@@ -1,0 +1,100 @@
+{
+  "kwiet": {
+    "n": 280,
+    "abs_largest_dimension_counts": [
+      [
+        2533,
+        280
+      ]
+    ],
+    "max_abs_over_rms_median": 50.653106689453125
+  },
+  "anch": {
+    "n": 242,
+    "abs_largest_dimension_counts": [
+      [
+        2533,
+        159
+      ],
+      [
+        982,
+        83
+      ]
+    ],
+    "max_abs_over_rms_median": 3.6121108531951904
+  },
+  "other": {
+    "n": 57078,
+    "abs_largest_dimension_counts": [
+      [
+        1512,
+        53235
+      ],
+      [
+        2158,
+        2029
+      ],
+      [
+        3431,
+        590
+      ],
+      [
+        2533,
+        396
+      ],
+      [
+        1076,
+        379
+      ],
+      [
+        2789,
+        204
+      ],
+      [
+        490,
+        101
+      ],
+      [
+        3209,
+        72
+      ],
+      [
+        257,
+        40
+      ],
+      [
+        2393,
+        12
+      ],
+      [
+        363,
+        8
+      ],
+      [
+        2168,
+        4
+      ]
+    ],
+    "max_abs_over_rms_median": 29.9910831451416
+  },
+  "spatial_hotspots": {
+    "559": {
+      "content": 38,
+      "partial": 1,
+      "full_padding": 61,
+      "top1": 28
+    },
+    "524": {
+      "content": 29,
+      "partial": 6,
+      "full_padding": 65,
+      "top1": 34
+    },
+    "67": {
+      "content": 31,
+      "partial": 27,
+      "full_padding": 42,
+      "top1": 13
+    }
+  }
+}

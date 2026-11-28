@@ -1,0 +1,238 @@
+{
+  "rules": {
+    "basis": "Direct LM Head full entropy; same existing100 cases. Diagnostic balanced sample, not random prevalence estimate.",
+    "strata": "Count and Relation separately, correct and incorrect separately",
+    "extremes": "Per task and correctness choose lowest2 and highest2 direct full entropies; ties ascendingID. Low/high are relative ranks within stratum, not calibrated risk classes.",
+    "disagreement": "After extremes, per task and correctness choose remaining1 with largest absolute direct full-vs80 task-percentile gap; ties ascendingID.",
+    "total": 20,
+    "balance": "10per task,5correct5incorrect per task",
+    "patches": "ExistingTop8 prediction attention, independent of entropy and labels. Same patches and rawh for both readouts.",
+    "no_new_scores": "Ranks for case sampling only; no newAUROC/parameter tuning."
+  },
+  "slots": [
+    {
+      "id": "2d_0143",
+      "task": "Count",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "low_full_entropy_correct",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.009433962264150943,
+      "region_percentile": 0.04716981132075472
+    },
+    {
+      "id": "2d_0338",
+      "task": "Count",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "low_full_entropy_correct",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.04716981132075472,
+      "region_percentile": 0.0660377358490566
+    },
+    {
+      "id": "2d_0738",
+      "task": "Count",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "high_full_entropy_correct",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.9905660377358491,
+      "region_percentile": 0.6132075471698113
+    },
+    {
+      "id": "2d_0881",
+      "task": "Count",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "high_full_entropy_correct",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.9339622641509434,
+      "region_percentile": 0.6320754716981132
+    },
+    {
+      "id": "2d_0249",
+      "task": "Count",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "full_region_rank_disagreement",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.8962264150943396,
+      "region_percentile": 0.36792452830188677
+    },
+    {
+      "id": "2d_0313",
+      "task": "Count",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "low_full_entropy_wrong",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.02830188679245283,
+      "region_percentile": 0.02830188679245283
+    },
+    {
+      "id": "2d_0847",
+      "task": "Count",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "low_full_entropy_wrong",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.08490566037735849,
+      "region_percentile": 0.3867924528301887
+    },
+    {
+      "id": "2d_0873",
+      "task": "Count",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "high_full_entropy_wrong",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.9716981132075472,
+      "region_percentile": 0.7830188679245284
+    },
+    {
+      "id": "2d_0660",
+      "task": "Count",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "high_full_entropy_wrong",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.9528301886792453,
+      "region_percentile": 0.7641509433962265
+    },
+    {
+      "id": "2d_0237",
+      "task": "Count",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "full_region_rank_disagreement",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.8584905660377359,
+      "region_percentile": 0.46226415094339623
+    },
+    {
+      "id": "2d_0561",
+      "task": "Relation",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "low_full_entropy_correct",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.010638297872340425,
+      "region_percentile": 0.010638297872340425
+    },
+    {
+      "id": "2d_0621",
+      "task": "Relation",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "low_full_entropy_correct",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.031914893617021274,
+      "region_percentile": 0.4148936170212766
+    },
+    {
+      "id": "2d_1417",
+      "task": "Relation",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "high_full_entropy_correct",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.9680851063829787,
+      "region_percentile": 0.8829787234042553
+    },
+    {
+      "id": "2d_0431",
+      "task": "Relation",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "high_full_entropy_correct",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.925531914893617,
+      "region_percentile": 0.39361702127659576
+    },
+    {
+      "id": "2d_1149",
+      "task": "Relation",
+      "correct": true,
+      "readout": "direct",
+      "criterion": "full_region_rank_disagreement",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.1595744680851064,
+      "region_percentile": 0.8404255319148937
+    },
+    {
+      "id": "2d_0494",
+      "task": "Relation",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "low_full_entropy_wrong",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.13829787234042554,
+      "region_percentile": 0.3723404255319149
+    },
+    {
+      "id": "2d_0622",
+      "task": "Relation",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "low_full_entropy_wrong",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.20212765957446807,
+      "region_percentile": 0.20212765957446807
+    },
+    {
+      "id": "2d_0539",
+      "task": "Relation",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "high_full_entropy_wrong",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.9893617021276596,
+      "region_percentile": 0.9468085106382979
+    },
+    {
+      "id": "2d_1313",
+      "task": "Relation",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "high_full_entropy_wrong",
+      "rank_in_stratum": 2,
+      "full_percentile": 0.9468085106382979,
+      "region_percentile": 0.7340425531914894
+    },
+    {
+      "id": "2d_1103",
+      "task": "Relation",
+      "correct": false,
+      "readout": "direct",
+      "criterion": "full_region_rank_disagreement",
+      "rank_in_stratum": 1,
+      "full_percentile": 0.8829787234042553,
+      "region_percentile": 0.43617021276595747
+    }
+  ],
+  "unique_ids": [
+    "2d_0143",
+    "2d_0338",
+    "2d_0738",
+    "2d_0881",
+    "2d_0249",
+    "2d_0313",
+    "2d_0847",
+    "2d_0873",
+    "2d_0660",
+    "2d_0237",
+    "2d_0561",
+    "2d_0621",
+    "2d_1417",
+    "2d_0431",
+    "2d_1149",
+    "2d_0494",
+    "2d_0622",
+    "2d_0539",
+    "2d_1313",
+    "2d_1103"
+  ],
+  "source_scores_sha256": "db6a221b350b70e756f6d6830ddff42f1e251fdcbf1724d7a1859c1fb45b7d6d",
+  "frozen_before_new_patch_decode": true
+}

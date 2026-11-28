@@ -1,0 +1,34 @@
+{
+  "target_ids": [
+    25145,
+    23791
+  ],
+  "target_words": [
+    "▁kwiet",
+    "▁anch"
+  ],
+  "sink_dims": [
+    1415,
+    2533
+  ],
+  "sink_threshold": 20,
+  "high_probability_thresholds": [
+    0.1,
+    0.5
+  ],
+  "low_entropy_definition": "bottom quartile of cached patch entropy across all 57600 patches, separately by readout",
+  "model": "<checkpoint directory>/b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "source_run": "artifacts/E049_cvbench2d/runs/fresh100_20261115_v1",
+  "threads": 8,
+  "layer_index": 24,
+  "case_count": 100,
+  "patches_per_case": 576,
+  "vocab_size": 32064,
+  "source_sha256": {
+    "plan.json": "d87de3c5e4824b7082d112e49952f3ed734af780d8a2db4b6fbb1276e9378ba0",
+    "results.json": "4d819dcfa171ad224ce1f377c5f31da6f3b3d1a0473ee0d14d789e27e63be155",
+    "runtime_binding.json": "8f7e75dc38a7c3491c0af73b62d1c1a3f8a73460d54369a4e8b18e249f3d6b8d"
+  },
+  "generation_calls": 0,
+  "backbone_forwards": 0
+}

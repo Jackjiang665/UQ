@@ -1,0 +1,35 @@
+{
+  "experiment": "E049",
+  "source_folder": "20261115_cvbench2d_fresh_visual_entropy",
+  "frozen_config_sha256": "62293e4a04fd822854edf4d2cda96432d9772b8e181143fd5bcb267f235573bc",
+  "original_code": {
+    "run_fresh_visual_entropy.py": {
+      "working_source_sha256": "7b6b12940afb75408e8ecb3784d8b9bcd655630ba2514552108d24f3f1b6a3fd",
+      "matching_snapshot": "inference_source.py.txt",
+      "snapshot_sha256": "7b6b12940afb75408e8ecb3784d8b9bcd655630ba2514552108d24f3f1b6a3fd"
+    },
+    "prepare_cvbench.py": {
+      "working_source_sha256": "e8e30b12df702e09c76e7fadd3c16b2f22780f35ede7112d3f92274641f3b658"
+    }
+  },
+  "shared_code_sources": {
+    "src/visual_entropy.py": {
+      "tools/offline_region_entropy.py": "c43cb847fc5511d89fe22acb833ce986ab956b2accec0bc505e6c59aca86b38c"
+    },
+    "src/evaluation_metrics.py": {
+      "tools/analyze_region_entropy.py": "5dbe580202324d3498761f7164cc97ed9bea77d0a461198c6853857d7d98b26b"
+    },
+    "src/cvbench.py": {
+      "run_e001.py": "3717581bb76a89c008063a7b4e1d4e4ad93484312efbe631ba1d24a271ef943f"
+    },
+    "src/plotting.py": {
+      "tools/analyze_oscar_six_patches.py": "a94b2046692178ffda013e662090b8a3fc8fe45e68341732e7dcab13de0dfcfc"
+    }
+  },
+  "unchanged_result_files": {
+    "baseline_comparison.csv": "7fe5a6aa2d1aabdfc6da2de5b53303d10eb6977a5b97374895d14b65d58e0a5b",
+    "comparison12.csv": "4d8c40f43a3234476f2fb72daec05694de7e0f9aadadc5306bd0da227ecc7338",
+    "selection_statistics.csv": "a66d3d3c201660e0642a5095664d210a8bf1f51b1f7ada4179a2396f480458b8",
+    "fresh_visual_entropy_comparison.png": "45e52e21188db76349a8c8b9aefd94023f92ec2e6194dd3cc6673937faa402ca"
+  }
+}

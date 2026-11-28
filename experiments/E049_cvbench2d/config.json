@@ -1,0 +1,66 @@
+{
+  "experiment": "E049",
+  "stage": "EXPLORATORY_FRESH_GENERATION",
+  "dataset_id": "nyu-visionx/CV-Bench",
+  "dataset_revision": "bc284db50d036958861cb60cdd7b77612052ce0d",
+  "data_assets": "artifacts/datasets/cvbench_20261104_v1",
+  "sample_count": 100,
+  "selection_key": "E049-CV2D-fresh-label-blind-20261115-v1",
+  "selection": "First100 by SHA256(selection_key|public_id), all1438 2D rows; independent of reference option, previous correctness, previous answers and any scores; no replacements after observing outputs.",
+  "model_path": "<checkpoint directory>/b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "model_revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "model_hash_reference": "experiments/E049_cvbench2d/model_file_hashes.json",
+  "seed": 42,
+  "do_sample": false,
+  "num_beams": 1,
+  "max_new_tokens": 16,
+  "generation": "One fresh greedy answer per image/question. No constrained decoding. Save raw token IDs and generation logits; include actual EOS in replay, exclude all special IDs from response means. Preserve whitespace/punctuation non-special tokens as in E047/E048.",
+  "answer_rule": "Reuse run_e001.canonical_option: exact uppercase letter or parenthesized uppercase letter after strip; valid range limited to supplied choices. Compare against dataset reference option. Invalid format counts as protocol-incorrect and is explicitly reported; no AI judge or subjective relabeling.",
+  "preprocessing": "RGB original padded to square using integer CLIP image-mean background, centered without content removal, then native slow CLIP resize/center-crop. Exactly576 visual positions. Save padded image, actual336x336 model input and each Patch padding fraction. All576 patches remain eligible; no posthoc padding removal.",
+  "layer_index": 24,
+  "decoder_block_ordinal": 25,
+  "attention": "32-head mean at prediction query P-1+t for target generated token t; visual-only normalization over576 patches; retain full-sequence visual attention mass. Replay same freshly generated answer once to capture all target rows with alignment/causality checks.",
+  "readouts": [
+    "direct",
+    "rmsnorm"
+  ],
+  "selection_strategies": [
+    "top8",
+    "cumulative50",
+    "cumulative80"
+  ],
+  "aggregations": [
+    "mean",
+    "weighted"
+  ],
+  "top8": 8,
+  "cumulative_thresholds": {
+    "cumulative50": 0.5,
+    "cumulative80": 0.8
+  },
+  "readout": "Same raw block24 outputs before final normalization. Reuse E041 decode: direct lm_head 0Norm; native final RMSNorm+lm_head 1Norm perPatch. FP16 projection chunks32, complete32064vocabulary Shannon entropy in nats via FP32 log_softmax.",
+  "baselines": [
+    "direct__full_mean",
+    "direct__full_weighted",
+    "rmsnorm__full_mean",
+    "rmsnorm__full_weighted",
+    "output_entropy"
+  ],
+  "aggregation": "Mean across all freshly generated non-special tokens for every candidate and output entropy; all visual baselines use the same included queries.",
+  "score_direction": "Higher means error; never reverse based on AUROC",
+  "bootstrap_seed": 20261115,
+  "bootstrap_replicates": 2000,
+  "bootstrap": "Paired unique-image resampling, stratified by observed correctness counts without changing sample selection. Percentile95% AUROC and paired delta intervals; exploratory and unadjusted for multiple comparisons.",
+  "smoke": "First2 fixed-order cases: inspect actual input; verify query/target alignment, visual576, causal mask, visual normalization, minimal cumulative counts, independent ragged reductions, full vocabulary entropy and0/1Norm calls. Continue same100 automatically after technical PASS.",
+  "max_generation_replay_kl": 0.001,
+  "gpu_index": 0,
+  "allowed_idle_context_pids": [],
+  "max_existing_context_mib": 0,
+  "min_free_mib": 60000,
+  "max_utilization_percent": 0,
+  "idle_samples": 10,
+  "memory_fraction": 0.5,
+  "cpu_threads": 4,
+  "stopping": "Complete all12 conditions regardless of AUROC. Stop only for technical failures, nonfinite values or shared-GPU conflict. No extra layers, text uncertainty, semantic-cluster metric, classifier, fusion or new selection strategy.",
+  "comparison_scope": "New choice-answer/whole-image-pad experiment, not exact VAUQ paper reproduction. Different dataset, generation and preprocessing from old MMVet run; do not attribute between-run differences solely to labels or dataset. Save new outputs for audit, never load old model answers or author correctness labels."
+}

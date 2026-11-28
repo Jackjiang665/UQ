@@ -1,0 +1,44 @@
+{
+  "experiment": "E050",
+  "source_run": "artifacts/E049_cvbench2d/runs/fresh100_20261115_v1",
+  "scope": "Offline diagnostic analysis only; no new uncertainty scoring methods, generation, backbone forward, training, label edits, parameter tuning or GPU initialization.",
+  "methods": [
+    "output_entropy",
+    "direct__full_mean",
+    "direct__cumulative80__mean",
+    "rmsnorm__full_mean",
+    "rmsnorm__cumulative80__mean"
+  ],
+  "groups": [
+    "All",
+    "Count",
+    "Relation"
+  ],
+  "readouts": [
+    "direct",
+    "rmsnorm"
+  ],
+  "validity": "One common intersection requiring both entropy readouts, attention, original/model-input images, aligned target token IDs, original scores and bool labels. Fail integrity errors rather than silently remove cases. Report missing fields individually.",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261122,
+  "bootstrap": "Paired unique-image resampling separately in each task/all group, stratified by observed correctness. Identical draws across five methods. Percentile95 intervals, exploratory and not multiplicity-adjusted. AUROC undefined if either correctness class absent.",
+  "higher_score_means_error": true,
+  "correlation": [
+    "Pearson",
+    "Spearman"
+  ],
+  "case_selection": {
+    "strata": "Count/Relation crossed with direct/rmsnorm; case ranks computed within task on exactly the common valid samples",
+    "low_full_entropy_wrong": "Among errors with full mean entropy <= task-specific25th percentile, choose minimum full mean entropy, ties ascending sample ID. Record no eligible case without relaxing threshold.",
+    "high_full_entropy_correct": "Among correct answers with full mean entropy >= task-specific75th percentile, choose maximum full mean entropy, ties ascending sample ID. Record no eligible case without relaxing threshold.",
+    "full_region_rank_disagreement": "Choose maximum absolute difference of taskwise midrank percentiles (rank-.5)/N between full mean and cumulative80 mean; ties ascending sample ID; no use of correctness in this criterion.",
+    "slots": 12,
+    "duplicate_policy": "Show each unique image once; retain all selection reasons and all12slot outcomes. Ranks and gaps are for case selection only, never evaluated as new uncertainty scores.",
+    "coverage_flags": "Also export all100 taskwise quartile flags for both full and cumulative80 entropies; no alternate thresholds after seeing outcomes."
+  },
+  "top_attention_patch_count": 8,
+  "top_attention_selection": "Reuse original32head mean at the existing included prediction query. Sort descending, ties by original0based patch index. Same patches for both readouts. Source answers each have1included token; no averaging with EOS.",
+  "supplemental_top10": "Missing in original cache. CPU-only projection of selected cached raw h using unchanged checkpoint lm_head and native final RMSNorm, full vocabulary normalization. FP32 CPU supplement explicitly differs numerically from original FP16 GPU readout; retain original cached entropies/scores for all statistics and save CPU entropy deviations. No backbone model instantiated.",
+  "cpu_threads": 4,
+  "interpretation": "Low vocabulary entropy is not certified visual evidence, high attention is not causal contribution, correlation differences do not establish conditional predictive value. Case plots support qualitative observation only."
+}

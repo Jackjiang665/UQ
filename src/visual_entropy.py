@@ -1,5 +1,6 @@
 """Visual preprocessing, vocabulary readout and Patch entropy reductions used by E053."""
 import hashlib
+import itertools
 
 
 def array_sha(a):return hashlib.sha256(a.tobytes()).hexdigest()
@@ -128,3 +129,7 @@ def aggregate(h,w,masks,keep,cfg):
         scores[strategy+'__mean']=float(average[keep].mean())
         scores[strategy+'__weighted']=float(weighted[keep].mean())
     return scores,np.stack(token)
+
+
+def methods(cfg):
+    return [(r,s,a,f'{r}__{s}__{a}') for r,s,a in itertools.product(cfg['readouts'],cfg['selection_strategies'],cfg['aggregations'])]
