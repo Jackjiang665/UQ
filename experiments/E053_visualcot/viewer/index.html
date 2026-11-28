@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VisualCoT · 逐题查看</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="cases.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar" aria-label="选题任务栏">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>VisualCoT</strong><p>30题逐题查看</p></div></div>
+        <div class="filters">
+            <label for="search">搜索题目</label>
+            <input id="search" type="search" placeholder="题号、关键词或答案" autocomplete="off">
+            <div class="filter-row">
+                <select id="source" aria-label="按题目来源筛选"><option value="">全部来源</option><option value="gqa">GQA</option><option value="textcap">TextCaps</option><option value="textvqa">TextVQA</option></select>
+                <select id="correctness" aria-label="按对错筛选"><option value="">全部结果</option><option value="correct">正确</option><option value="incorrect">错误</option></select>
+            </div>
+        </div>
+        <div class="list-caption"><span>题目列表</span><span id="list-count" aria-live="polite"></span></div>
+        <nav id="case-list" aria-label="题目列表"></nav>
+    </aside>
+    <main class="workspace" id="workspace">
+        <header class="toolbar">
+            <div class="trail"><span>VisualCoT 试验</span><span class="separator" aria-hidden="true">/</span><strong id="question-progress">读入案例</strong></div>
+            <div class="navigation"><button type="button" id="previous">上一题</button><select id="question-jump" aria-label="跳到指定题目"></select><button type="button" id="next">下一题</button></div>
+        </header>
+        <noscript><p class="error">请开启浏览器的 JavaScript 功能以切换案例。</p></noscript>
+        <p id="load-error" class="error" role="alert" hidden></p>
+        <div class="content" id="case-content" hidden>
+            <section class="overview card" aria-labelledby="question">
+                <div class="case-meta"><span id="case-source" class="source-tag"></span><span id="case-id" class="mono"></span><span id="case-verdict" class="verdict"></span></div>
+                <h1 id="question"></h1>
+                <div class="answers"><div><span>模型回答</span><strong id="answer"></strong></div><div><span>参考答案</span><strong id="reference"></strong></div></div>
+            </section>
+            <div class="columns">
+                <div class="primary">
+                    <section class="maps-section" aria-labelledby="maps-title">
+                        <div class="section-head"><h2 id="maps-title">图像与空间热图</h2><label class="token-control" for="target-token">答案位置 <select id="target-token"></select></label></div>
+                        <div class="map-controls">
+                            <label><input type="checkbox" id="show-box" checked><i class="swatch swatch-evidence"></i>证据框</label>
+                            <label><input type="checkbox" id="show-top" checked><i class="swatch swatch-attention"></i>注意力 Top-8</label>
+                            <label><input type="checkbox" id="show-grid">网格线</label>
+                        </div>
+                        <div class="map-grid">
+                            <figure class="map card">
+                                <figcaption><strong>原图</strong><a id="image-original" target="_blank" rel="noopener">放大原图</a></figcaption>
+                                <canvas id="original-canvas" width="336" height="336" tabindex="0" aria-label="原图和证据框，可选择 Patch"></canvas>
+                                <div class="caption"><span id="original-size"></span><span>原始图像</span></div>
+                            </figure>
+                            <figure class="map card">
+                                <figcaption><strong>视觉注意力</strong><span id="attention-view" class="micro"></span></figcaption>
+                                <canvas id="attention-canvas" width="336" height="336" tabindex="0" aria-label="答案位置的注意力热图，可选择 Patch"></canvas>
+                                <div class="caption scale"><span>0%</span><span class="gradient gradient-attention"></span><span id="attention-scale"></span></div>
+                            </figure>
+                            <figure class="map card">
+                                <figcaption><strong>词表熵</strong><span class="micro">直接 LM Head</span></figcaption>
+                                <canvas id="direct-canvas" width="336" height="336" tabindex="0" aria-label="直接读出的词表熵热图，可选择 Patch"></canvas>
+                                <div class="caption scale"><span>0</span><span class="gradient gradient-entropy"></span><span>10.38 nats</span></div>
+                            </figure>
+                            <figure class="map card">
+                                <figcaption><strong>词表熵</strong><span class="micro">最终 RMSNorm + LM Head</span></figcaption>
+                                <canvas id="norm-canvas" width="336" height="336" tabindex="0" aria-label="最终 RMSNorm 读出的词表熵热图，可选择 Patch"></canvas>
+                                <div class="caption scale"><span>0</span><span class="gradient gradient-entropy"></span><span>10.38 nats</span></div>
+                            </figure>
+                        </div>
+                        <p class="map-note">后三张图对应 336×336 模型输入。两张熵图共用线性色标。注意力用平方根色阶显示，范围随所选位置调整。点击任一格查看同一 Patch，编号和行列从0开始。</p>
+                    </section>
+                    <section class="card tokens-panel" aria-labelledby="token-heading">
+                        <div class="section-head"><h2 id="token-heading">逐答案 Token</h2></div>
+                        <div class="table-wrap"><table><thead><tr><th scope="col">Token</th><th scope="col">预测位置</th><th scope="col">输出预测熵</th><th scope="col">80%区均值熵</th><th scope="col">VAUQ</th></tr></thead><tbody id="token-rows"></tbody></table></div>
+                    </section>
+                </div>
+                <aside class="inspection" aria-label="证据与分数">
+                    <section class="card diagnostic" aria-labelledby="evidence-heading">
+                        <h2 id="evidence-heading">证据区域</h2>
+                        <dl class="values"><div><dt>证据框占网格</dt><dd id="bbox-area"></dd></div><div><dt>证据框内视觉注意力</dt><dd id="bbox-attention"></dd></div><div><dt>逐 Token Top-8 与框重叠</dt><dd id="bbox-top"></dd></div></dl>
+                        <p id="bbox-coordinates" class="coordinates mono"></p>
+                    </section>
+                    <section class="card diagnostic" aria-labelledby="patch-heading">
+                        <div class="section-head patch-head"><h2 id="patch-heading">Patch 详情</h2><span id="patch-coordinates" class="mono micro"></span></div>
+                        <div class="patch-controls"><label for="patch-number">编号</label><input id="patch-number" type="number" min="0" max="575" step="1"><button type="button" id="peak-patch">最高注意力</button></div>
+                        <dl class="values"><div><dt>视觉内注意力</dt><dd id="patch-attention"></dd></div><div><dt>证据框／补边覆盖</dt><dd id="patch-overlap"></dd></div><div><dt>直接熵／Norm 熵</dt><dd id="patch-entropy"></dd></div></dl>
+                        <details id="word-details" open><summary>词表 Top-10</summary><div class="table-wrap"><table class="vocab"><thead><tr><th scope="col">直接读出</th><th scope="col">最终 RMSNorm</th></tr></thead><tbody id="patch-vocab"></tbody></table></div></details>
+                    </section>
+                    <section class="card diagnostic" aria-labelledby="scores-heading">
+                        <h2 id="scores-heading">回答级方法分数</h2>
+                        <div class="table-wrap"><table class="scores"><thead><tr><th scope="col">方法</th><th scope="col">分数</th><th scope="col">风险排名</th></tr></thead><tbody id="score-rows"></tbody></table></div>
+                        <p class="micro">第1为该方法在30题中的最高风险。</p>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

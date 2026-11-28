@@ -1,0 +1,62 @@
+{
+  "model_path": "<local checkpoint directory>/b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "model_revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "seed": 42,
+  "layer_index": 24,
+  "decoder_block_ordinal": 25,
+  "readouts": [
+    "direct",
+    "rmsnorm"
+  ],
+  "selection_strategies": [
+    "top8",
+    "cumulative50",
+    "cumulative80"
+  ],
+  "aggregations": [
+    "mean",
+    "weighted"
+  ],
+  "top8": 8,
+  "cumulative_thresholds": {
+    "cumulative50": 0.5,
+    "cumulative80": 0.8
+  },
+  "gpu_index": 0,
+  "allowed_idle_context_pids": [],
+  "max_existing_context_mib": 0,
+  "min_free_mib": 60000,
+  "max_utilization_percent": 0,
+  "idle_samples": 10,
+  "memory_fraction": 0.5,
+  "cpu_threads": 4,
+  "topk_ratio": 0.9,
+  "alpha": 0.3,
+  "layer_start": 10,
+  "layer_end": 25,
+  "gpu_control_atol": 0.001,
+  "gpu_control_rtol": 0.001,
+  "masked_attention_atol": 1e-07,
+  "experiment": "E053",
+  "sample_count": 30,
+  "per_subset": 10,
+  "selection_key": "E053-visualcot-fixed-answer-label-blind-v1",
+  "visualcot_revision": "83212ae474ab46b70048a6df6a386cff6589ff92",
+  "image_mean": [
+    0.48145466,
+    0.4578275,
+    0.40821073
+  ],
+  "preprocessing": "RGB original padded to square using integer CLIP image-mean background, centered without content removal, then native slow CLIP resize/center-crop. Exactly576 visual positions. Save padded image, actual336x336 model input and each Patch padding fraction. All576 patches remain eligible; no posthoc padding removal.",
+  "attention": "E049 prediction query P-1+t, mean over 32 heads, visual-only normalization over 576 patches, record visual attention mass; extract during one unmasked fixed-answer replay.",
+  "patch_readout": "Same raw block24 outputs before final normalization. Reuse E041 decode: direct lm_head 0Norm; native final RMSNorm+lm_head 1Norm perPatch. FP16 projection chunks32, complete32064vocabulary Shannon entropy in nats via FP32 log_softmax.",
+  "selection": "SHA256(selection_key|id) ascending within each subset; first 10 each; interleave GQA,TextCaps,TextVQA; never select by label, entropy or length",
+  "answers": "Exact released answer token IDs and their author bool labels. Public-loader prompt with real newline, as E026. No regenerate or judge.",
+  "scoring": "E049 Patch and output entropy in nats over non-special answer tokens. E026 VAUQ in bits with all author answer tokens incl. EOS; attention salience at consumed-token query; original and masked on the same padded input.",
+  "bbox": "Official annotations already contain normalized square-xyxy. Independently check against the original pixel crop in image[1] after adding one E049 padding offset; use exact crop pixel-box projection and fractional patch overlap for diagnostics only.",
+  "statistics": "30-case descriptive pilot, no claims of AUROC gain. Scores retained for later use.",
+  "source_config_sha256": {
+    "E049": "62293e4a04fd822854edf4d2cda96432d9772b8e181143fd5bcb267f235573bc",
+    "E026": "ec32c792dcc5db0b4bb0f5ffa962f09c5e97c13aefffbb8e3d4abad6f8f6c095"
+  }
+}

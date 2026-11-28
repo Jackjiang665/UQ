@@ -1,0 +1,81 @@
+{
+  "experiment": "E053",
+  "legacy_audit_head": "c371c6950cca2de3b8f27f87601b5a15347761ca",
+  "source_tree": "legacy VAUQ/reproduction_audit working tree",
+  "source_files": {
+    "aligned_llava.py": {
+      "sha256": "97b4c8944adab4320da8426db7c85a6891b2573f5fea39aaac3102e5c271347a",
+      "migrated_paths": [
+        "src/aligned_llava.py"
+      ]
+    },
+    "aligned_qwen.py": {
+      "sha256": "32370390a742e61eb2ead83e02bf084a0a1062f592e0931161fc1ebdec4d7ad9",
+      "migrated_paths": [
+        "src/aligned_qwen.py"
+      ]
+    },
+    "common.py": {
+      "sha256": "52b8d8402ea8cd3c40947e475ef19389e93c78186fdcf050a499bb493fb54560",
+      "migrated_paths": [
+        "src/common.py"
+      ]
+    },
+    "evaluation_metrics.py": {
+      "sha256": "4dcae26d4c2a4597ba84ea1ac83872314a591a43daad8662c25047e94a28b99f",
+      "migrated_paths": [
+        "src/evaluation_metrics.py"
+      ]
+    },
+    "run_e001.py": {
+      "sha256": "3717581bb76a89c008063a7b4e1d4e4ad93484312efbe631ba1d24a271ef943f",
+      "migrated_paths": [
+        "src/gpu.py"
+      ]
+    },
+    "tools/analyze_visualcot_auroc.py": {
+      "sha256": "8b86a4737d69b54254baceaeb21e4b4ef8caad428df7dd4e7d502f0666d03003",
+      "migrated_paths": [
+        "experiments/E053_visualcot/analyze_visualcot_auroc.py"
+      ]
+    },
+    "tools/offline_region_entropy.py": {
+      "sha256": "c43cb847fc5511d89fe22acb833ce986ab956b2accec0bc505e6c59aca86b38c",
+      "migrated_paths": [
+        "src/visual_entropy.py"
+      ]
+    },
+    "tools/probe_region_layer25.py": {
+      "sha256": "71c3603279009ade277fa0455b320e35e4841debd8ee348d106d65c2b17c3517",
+      "migrated_paths": [
+        "src/visual_entropy.py"
+      ]
+    },
+    "tools/render_visualcot_patch_pilot.py": {
+      "sha256": "abcfd279f80445112de2e5cd936d2376a51e1bc9b6ec36751591807df8944423",
+      "migrated_paths": [
+        "experiments/E053_visualcot/render_visualcot_patch_pilot.py"
+      ]
+    },
+    "tools/run_fresh_visual_entropy.py": {
+      "sha256": "7b6b12940afb75408e8ecb3784d8b9bcd655630ba2514552108d24f3f1b6a3fd",
+      "migrated_paths": [
+        "src/common.py",
+        "src/visual_entropy.py"
+      ]
+    },
+    "tools/run_visualcot_patch_pilot.py": {
+      "sha256": "7ffa787804d42d1145d9e11ad95de1f2865f5f53af1986658e767ee15aecbfad",
+      "migrated_paths": [
+        "experiments/E053_visualcot/run_visualcot_patch_pilot.py"
+      ]
+    }
+  },
+  "official_vauq_commit": "4b1ffb8120067be0210aef5b012d2253794ce11e",
+  "previous_snapshot": {
+    "results.json": "553f7226933b036031edcdafa69c82d138a12e88c1e46d0bae2c2d9b44066187",
+    "config_frozen.json": "03737bd13f91ef562c424385c32d6fb6dd0fe6675a2bdedf6ae62c0590ea8dcd",
+    "plan.json": "2a4f6c5e07a23086f39f3a78927ae4c13abda70592e5c63a64f90a3d041f4f7d",
+    "visualcot_viewer/package_data.py": "45eb61393ed09de3aae6d0ce8038a7f01e0925237844f927824f8bfebe1b9b82"
+  }
+}

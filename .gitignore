@@ -1,0 +1,18 @@
+# Local experiment assets and upstream checkouts
+/artifacts/
+/baselines/VAUQ/checkout/
+
+# Python and local credentials
+__pycache__/
+*.py[cod]
+.venv*/
+.env
+.env.*
+*.log
+
+# Large model and feature files
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.npz

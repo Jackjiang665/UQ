@@ -1,0 +1,21 @@
+﻿answer_type,n,correct,wrong,method,auroc,ci95_low,ci95_high,status
+entity,10,7,3,direct__cumulative80__mean,0.47619047619047616,0.14166666666666672,0.8571428571428571,defined
+entity,10,7,3,vauq_non_special,1.0,1.0,1.0,defined
+entity,10,7,3,output_entropy,0.9047619047619048,0.6190476190476191,1.0,defined
+entity,10,7,3,direct__full_mean,0.2857142857142857,0.0,0.8571428571428571,defined
+entity,10,7,3,rmsnorm__cumulative80__mean,0.38095238095238093,0.047619047619047616,0.7619047619047619,defined
+text_or_name,13,6,7,direct__cumulative80__mean,0.4523809523809524,0.14285714285714285,0.7619047619047619,defined
+text_or_name,13,6,7,vauq_non_special,0.880952380952381,0.6428571428571429,1.0,defined
+text_or_name,13,6,7,output_entropy,0.8809523809523809,0.6190476190476191,1.0,defined
+text_or_name,13,6,7,direct__full_mean,0.4285714285714286,0.11904761904761904,0.7619047619047619,defined
+text_or_name,13,6,7,rmsnorm__cumulative80__mean,0.5476190476190477,0.23809523809523808,0.8571428571428571,defined
+number_or_measure,6,2,4,direct__cumulative80__mean,0.5,0.0,1.0,defined
+number_or_measure,6,2,4,vauq_non_special,1.0,1.0,1.0,defined
+number_or_measure,6,2,4,output_entropy,1.0,1.0,1.0,defined
+number_or_measure,6,2,4,direct__full_mean,0.75,0.25,1.0,defined
+number_or_measure,6,2,4,rmsnorm__cumulative80__mean,0.625,0.25,1.0,defined
+event_or_relation,1,0,1,direct__cumulative80__mean,,,,undefined: single class
+event_or_relation,1,0,1,vauq_non_special,,,,undefined: single class
+event_or_relation,1,0,1,output_entropy,,,,undefined: single class
+event_or_relation,1,0,1,direct__full_mean,,,,undefined: single class
+event_or_relation,1,0,1,rmsnorm__cumulative80__mean,,,,undefined: single class
